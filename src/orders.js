@@ -51,7 +51,10 @@ class OrderService {
       quantity,
       unitPriceCents: this.catalog.get(sku).unitPriceCents,
     }));
-    const pricing = priceOrder(lines, { taxRateBps: this.taxRateBps });
+    const pricing = priceOrder(lines, {
+      taxRateBps: this.taxRateBps,
+      loyaltyTier: input.loyaltyTier,
+    });
 
     this.inventory.reserve(id, input.items);
 
