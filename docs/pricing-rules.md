@@ -27,6 +27,21 @@ The thresholds are inclusive: an order of exactly 10 units gets 5% off and an
 order of exactly 50 units gets 12% off. Only the highest applicable tier
 applies; tiers do not stack.
 
+## Loyalty discount
+
+Customers in the loyalty programme get an order-level discount on top of any
+bulk discounts:
+
+| Tier       | Discount |
+|------------|----------|
+| `standard` | none     |
+| `silver`   | 2%       |
+| `gold`     | 5%       |
+
+The loyalty discount is calculated on the subtotal **after** bulk discounts
+have been taken, and like every other discount it applies before tax. An
+unknown tier is rejected rather than silently priced as `standard`.
+
 ## Tax
 
 - Sales tax is charged on the discounted subtotal, i.e. **discounts apply
@@ -43,7 +58,9 @@ on $199.90 is $9.995, which rounds to $10.00.
 
 ```
 subtotal = sum of line gross amounts
-discount = sum of line discounts
+bulk     = sum of line discounts
+loyalty  = round_half_up((subtotal - bulk) x loyalty rate)
+discount = bulk + loyalty
 tax      = round_half_up((subtotal - discount) x tax rate)
 total    = subtotal - discount + tax
 ```

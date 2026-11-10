@@ -30,8 +30,11 @@ Example request:
 ```sh
 curl -s localhost:3000/orders \
   -H 'content-type: application/json' \
-  -d '{"customerId":"c-1001","items":[{"sku":"MUG-01","quantity":12}]}'
+  -d '{"customerId":"c-1001","loyaltyTier":"gold","items":[{"sku":"MUG-01","quantity":12}]}'
 ```
+
+`loyaltyTier` is optional (`standard`, `silver` or `gold`; defaults to
+`standard`).
 
 ## Layout
 
