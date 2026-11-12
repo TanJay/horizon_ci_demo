@@ -29,6 +29,14 @@ function formatCents(cents) {
   return `${sign}$${whole}.${fraction}`;
 }
 
+// Plain decimal string without a currency symbol, e.g. 1250 -> "12.50".
+function formatDecimal(cents) {
+  assertCents(cents);
+  const sign = cents < 0 ? '-' : '';
+  const abs = Math.abs(cents);
+  return `${sign}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, '0')}`;
+}
+
 function sumCents(values) {
   return values.reduce((total, value) => {
     assertCents(value);
@@ -36,4 +44,4 @@ function sumCents(values) {
   }, 0);
 }
 
-module.exports = { applyRate, assertCents, formatCents, sumCents, BPS_DENOMINATOR };
+module.exports = { applyRate, assertCents, formatCents, formatDecimal, sumCents, BPS_DENOMINATOR };

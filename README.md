@@ -35,11 +35,12 @@ curl -s localhost:3000/orders \
 
 ## Layout
 
-- `src/money.js` – integer-cent arithmetic and formatting
+- `src/currency.js` – integer-cent arithmetic and formatting
 - `src/pricing.js` – line pricing, bulk discounts, tax
 - `src/inventory.js` – stock levels and reservations
 - `src/orders.js` – order creation and lookup
 - `src/http.js` – HTTP routing on `node:http`
+- `src/export.js` – CSV export of order lines
 - `docs/pricing-rules.md` – the business rules pricing must follow
 
 ## CI

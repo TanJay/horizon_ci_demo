@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { applyRate, formatCents } = require('../src/money');
+const { applyRate, formatCents, formatDecimal } = require('../src/currency');
 const { bulkDiscountRate, priceLine, priceOrder, PricingError } = require('../src/pricing');
 
 test('applyRate rounds half up to the cent', () => {
@@ -16,6 +16,11 @@ test('formatCents renders dollars with thousands separators', () => {
   assert.equal(formatCents(123456), '$1,234.56');
   assert.equal(formatCents(5), '$0.05');
   assert.equal(formatCents(-250), '-$2.50');
+});
+
+test('formatDecimal renders plain decimal amounts', () => {
+  assert.equal(formatDecimal(123456), '1234.56');
+  assert.equal(formatDecimal(7), '0.07');
 });
 
 test('no bulk discount below 10 units', () => {

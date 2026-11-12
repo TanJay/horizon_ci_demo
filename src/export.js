@@ -2,6 +2,8 @@
 
 // CSV export of orders for the finance team: one row per order line.
 
+const { formatDecimal: toDecimal } = require('./currency');
+
 const COLUMNS = [
   'order_id',
   'customer_id',
@@ -15,12 +17,6 @@ const COLUMNS = [
   'order_tax',
   'order_total',
 ];
-
-function toDecimal(cents) {
-  const sign = cents < 0 ? '-' : '';
-  const abs = Math.abs(cents);
-  return `${sign}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, '0')}`;
-}
 
 function escapeField(value) {
   const text = value === null || value === undefined ? '' : String(value);

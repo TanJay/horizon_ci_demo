@@ -1,6 +1,6 @@
 'use strict';
 
-const { applyRate, sumCents } = require('./money');
+const { applyRate, sumCents } = require('./currency');
 
 // Bulk discount tiers, highest threshold first. See docs/pricing-rules.md.
 const BULK_TIERS = [
