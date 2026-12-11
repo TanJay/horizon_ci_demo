@@ -1,7 +1,7 @@
 'use strict';
 
 const http = require('node:http');
-const { formatCents } = require('./money');
+const { formatCents } = require('./currency');
 const { ValidationError } = require('./orders');
 const { InsufficientStockError } = require('./inventory');
 const { PricingError } = require('./pricing');
