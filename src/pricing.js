@@ -25,7 +25,7 @@ class PricingError extends Error {
 }
 
 function bulkDiscountRate(quantity) {
-  const tier = BULK_TIERS.find((t) => quantity > t.minQty);
+  const tier = BULK_TIERS.find((t) => quantity >= t.minQty);
   return tier ? tier.rateBps : 0;
 }
 
